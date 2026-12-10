@@ -109,6 +109,10 @@ input {
     --primary: #aad43c;
     --primary-dark: #292929;
       --form-valid: #aad43c;
+    /* MP default is light blue (#80bdff). It colors table headers (invoice,
+       product options, promo codes), .mppw-blue text and focused/filled field
+       labels. The focused-field border is set back to teal below. */
+    --form-field-border--active: var(--primary-dark);
   }
   
   /* COMPONENT CONTAINER                        */
@@ -177,6 +181,7 @@ input {
       .mpp-card--description {margin-top:12px;}
       
   .mppw-form-field__control {color:var(--primary-dark); padding:28px 13px 12px 13px;}
+  .mppw-form-field__control:focus {border-color:#2c9fa1;}
   .mppw-form-field__control:not([value=""]) + .mppw-form-field__label, .mppw-form-field__control:focus + .mppw-form-field__label {color:var(--primary-dark);}
   
   .mpp-innerpage {font-size:inherit;}
@@ -706,8 +711,6 @@ input {
 }
 
 /* ── Checkout widget ── */
-.mppw-invoice th, .mppw-invoice .mppw-blue { color: var(--primary-dark); }
-
 /* Phone widths: the invoice table's minimum width (~310px) is wider than the
    space left inside the card, so it spilled out of its bordered box. Tighten
    the gutters and cell padding, and let the box scroll if it still can't fit.
@@ -716,7 +719,7 @@ input {
 @media (max-width:479px) {
   .checkout-widget > .container { padding-left:12px; padding-right:12px; }
   .invoice-form__control { padding-left:6px !important; padding-right:6px !important; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-  .mppw-invoice th, .mppw-invoice td { padding-left:5px !important; padding-right:5px !important; font-size:13px; }
+  table.mppw-invoice th, table.mppw-invoice td { padding-left:5px; padding-right:5px; font-size:13px; }
 }
 
 /* ── Event Details page overrides ── */
