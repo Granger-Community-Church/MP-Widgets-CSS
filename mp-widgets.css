@@ -708,6 +708,17 @@ input {
 /* ── Checkout widget ── */
 .mppw-invoice th, .mppw-invoice .mppw-blue { color: var(--primary-dark); }
 
+/* Phone widths: the invoice table's minimum width (~310px) is wider than the
+   space left inside the card, so it spilled out of its bordered box. Tighten
+   the gutters and cell padding, and let the box scroll if it still can't fit.
+   This file loads both on the page (.checkout-widget) and inside the widget's
+   shadow DOM via customcss (.invoice-form__control, .mppw-invoice). */
+@media (max-width:479px) {
+  .checkout-widget > .container { padding-left:12px; padding-right:12px; }
+  .invoice-form__control { padding-left:6px !important; padding-right:6px !important; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .mppw-invoice th, .mppw-invoice td { padding-left:5px !important; padding-right:5px !important; font-size:13px; }
+}
+
 /* ── Event Details page overrides ── */
 #detailsContainer .mpp-innerpage--description { display:none !important; }
 
